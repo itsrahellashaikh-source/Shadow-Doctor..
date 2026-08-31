@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
-import { Home as HomeIcon, AlertTriangle, ClipboardList, Clock, Bell, Settings, MapPin, Building2, ShieldCheck, Users, Upload, BarChart3 } from "lucide-react";
+import { Home as HomeIcon, AlertTriangle, ClipboardList, Clock, Bell, Settings, MapPin, Building2, ShieldCheck, Users, Upload, BarChart3, MessageCircle } from "lucide-react";
 import { useAuth } from "./context/AuthContext.jsx";
 
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
@@ -19,6 +19,7 @@ const HospitalHistory = lazy(() => import("./pages/hospital/History.jsx"));
 const HospitalRegisteredUsers = lazy(() => import("./pages/hospital/RegisteredUsers.jsx"));
 const HospitalNotifications = lazy(() => import("./pages/hospital/Notifications.jsx"));
 const HospitalRiskHistory = lazy(() => import("./pages/hospital/RiskHistory.jsx"));
+const HospitalChatbot = lazy(() => import("./pages/hospital/HelpChatbot.jsx"));
 const HospitalSettings = lazy(() => import("./pages/hospital/Settings.jsx"));
 const AdminOverview = lazy(() => import("./pages/admin/Overview.jsx"));
 const AdminAlerts = lazy(() => import("./pages/admin/Alerts.jsx"));
@@ -39,6 +40,7 @@ const hospitalNav = [
   { key: "users", label: "Registered Users", icon: Users },
   { key: "notifications", label: "Notifications", icon: Bell },
   { key: "risk-history", label: "Risk History", icon: BarChart3 },
+  { key: "chatbot", label: "Hospital Chatbot", icon: MessageCircle },
   { key: "settings", label: "Settings", icon: Settings },
 ];
 
@@ -131,6 +133,7 @@ export default function App() {
         <Route path="users" element={<HospitalRegisteredUsers />} />
         <Route path="notifications" element={<HospitalNotifications />} />
         <Route path="risk-history" element={<HospitalRiskHistory />} />
+        <Route path="chatbot" element={<HospitalChatbot />} />
         <Route path="settings" element={<HospitalSettings />} />
       </Route>
 
